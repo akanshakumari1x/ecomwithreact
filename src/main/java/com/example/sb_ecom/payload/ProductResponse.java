@@ -12,6 +12,6 @@ import java.util.List;
 @AllArgsConstructor
 public class ProductResponse {
 
-    private List<ProductDTO> Response;
+    private List<ProductDTO> content;
 
 }

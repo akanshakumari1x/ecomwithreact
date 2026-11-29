@@ -2,8 +2,10 @@ package com.example.sb_ecom.controller;
 
 import com.example.sb_ecom.model.Product;
 import com.example.sb_ecom.payload.ProductDTO;
+import com.example.sb_ecom.payload.ProductResponse;
 import com.example.sb_ecom.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,12 +17,18 @@ public class ProductController {
     ProductService productService;
 
 
-    @PostMapping("/admin/categories/{categoryId}/product}")
+    @PostMapping("/admin/categories/{categoryId}/product")
     public ResponseEntity<ProductDTO>addProduct(@RequestBody Product product,
                                                  @PathVariable Long categoryId){
 
        ProductDTO productDTO =  productService.addProduct(categoryId, product);
-       return productDTO;
+       return new ResponseEntity<>(productDTO, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/public/products")
+    public ResponseEntity<ProductResponse> getAllProducts(){
+        ProductResponse  productResponse = productService.getAllProducts();
+        return new ResponseEntity<>(productResponse, HttpStatus.OK);
     }
 
 
