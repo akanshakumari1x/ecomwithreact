@@ -10,4 +10,8 @@ public interface ProductService {
     ProductResponse getAllProducts();
 
     ProductResponse searchByCategory(Long categoryId);
+
+    ProductResponse searchProductByKeyword(String categoryId);
+
+    ProductDTO updateProduct(Long productId, Product product);
 }
