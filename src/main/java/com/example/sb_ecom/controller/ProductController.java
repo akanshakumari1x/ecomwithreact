@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -18,10 +19,10 @@ public class ProductController {
 
 
     @PostMapping("/admin/categories/{categoryId}/product")
-    public ResponseEntity<ProductDTO>addProduct(@RequestBody Product product,
+    public ResponseEntity<ProductDTO>addProduct(@RequestBody ProductDTO productDTO,
                                                  @PathVariable Long categoryId){
-       ProductDTO productDTO =  productService.addProduct(categoryId, product);
-       return new ResponseEntity<>(productDTO, HttpStatus.CREATED);
+       ProductDTO savedproductDTO =  productService.addProduct(categoryId, productDTO);
+       return new ResponseEntity<>(savedproductDTO, HttpStatus.CREATED);
     }
 
     @GetMapping("/public/products")
@@ -42,16 +43,35 @@ public class ProductController {
 
         ProductResponse  productResponse = productService.searchProductByKeyword(keyword);
         return new ResponseEntity<>(productResponse, HttpStatus.OK);
-
     }
 
-    @PutMapping("/public/products/")
-    public ResponseEntity<ProductDTO> updateProduct(@RequestBody Product product, @PathVariable Long productId){
+    @PutMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDTO> updateProduct(@RequestBody ProductDTO productDTO, @PathVariable Long productId){
 
-        ProductDTO updateProductDTO = productService.updateProduct(productId, product);
+        ProductDTO updateProductDTO = productService.updateProduct(productId, productDTO);
         return new ResponseEntity<>(updateProductDTO, HttpStatus.OK);
 
     }
+
+    @DeleteMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDTO> deleteProduct(@PathVariable Long productId){
+        ProductDTO deleteProduct = productService.deleteProduct(productId);
+        return new ResponseEntity<>(deleteProduct, HttpStatus.OK);
+    }
+
+    @PutMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDTO> updateProductImage(@PathVariable Long productId,
+                                                    @RequestParam("Image")MultipartFile image){
+
+
+
+        ProductDTO updatedProduct = productService.updateProductImage(productId, image);
+        return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
+    }
+
+
+
+
 
 
 
